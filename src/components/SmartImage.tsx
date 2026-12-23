@@ -6,13 +6,11 @@ type Props = {
   /** Text shown in the box while the file is missing. */
   label: string
   className?: string
-  /** Extra classes for the placeholder box only (usually a width). */
-  placeholderClassName?: string
   eager?: boolean
 }
 
 /** An image that becomes a labelled box when its file is missing. */
-export default function SmartImage({ src, alt, label, className = '', placeholderClassName = '', eager }: Props) {
+export default function SmartImage({ src, alt, label, className = '', eager }: Props) {
   const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading')
 
   if (state === 'missing') {
@@ -20,7 +18,7 @@ export default function SmartImage({ src, alt, label, className = '', placeholde
       <span
         role="img"
         aria-label={alt}
-        className={`inline-flex items-center justify-center rounded-md border border-dashed border-pale/50 bg-navy/50 px-2 font-arcade text-[8px] leading-none text-pale ${className} ${placeholderClassName}`}
+        className={`flex items-center justify-center bg-gradient-to-b from-powder to-sky p-4 text-center text-sm font-medium text-ink ${className}`}
       >
         {label}
       </span>
