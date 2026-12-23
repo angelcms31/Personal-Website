@@ -4,25 +4,36 @@
 
 @layer base {
   html {
-    @apply bg-night;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6.5rem;
   }
   body {
-    @apply bg-night font-body text-white antialiased;
+    @apply bg-white font-sans text-text antialiased;
     overflow-x: clip;
-  }
-  :focus-visible {
-    @apply rounded-sm outline outline-2 outline-offset-4 outline-ice;
   }
 }
 
 @layer components {
+  .wrap {
+    @apply mx-auto w-full;
+    max-width: calc(1168px + 2 * max(20px, 4.4vw));
+    padding-inline: max(20px, 4.4vw);
+  }
+  .h2 {
+    @apply font-semibold text-text;
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
   .btn {
-    @apply inline-flex items-center justify-center rounded-full border font-medium transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none;
+    @apply inline-flex items-center justify-center whitespace-nowrap rounded-btn font-semibold transition-colors duration-200;
   }
-  .btn:focus-visible {
-    border-radius: 9999px;
-  }
+}
+
+/* Navy ring with a white gap, so it shows on both white and blue. */
+:focus-visible {
+  outline: 3px solid #0a1f66;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
 
 /* Lenis */
@@ -33,37 +44,102 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
-.lenis.lenis-stopped {
-  overflow: clip;
+
+/* Hero scene. Drawn on a 560 x 500 board; --u is one board pixel, so the whole
+   scene scales with its column. */
+.scene {
+  container-type: inline-size;
+  aspect-ratio: 560 / 500;
+}
+.scene-board {
+  --u: calc(100cqw / 560);
+  position: absolute;
+  inset: 0;
+}
+.scene-frame {
+  position: absolute;
+  left: calc(var(--u) * 126);
+  top: calc(var(--u) * 12);
+  width: calc(var(--u) * 318);
+  height: calc(var(--u) * 392);
+}
+.scene-code {
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 236);
+  padding: calc(var(--u) * 18) calc(var(--u) * 20);
+  border-radius: calc(var(--u) * 16);
+  font: 500 calc(var(--u) * 16) / 1.6 ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+.scene-video {
+  position: absolute;
+  right: 0;
+  top: calc(var(--u) * 366);
+  width: calc(var(--u) * 304);
+  padding: calc(var(--u) * 16);
+  border-radius: calc(var(--u) * 16);
+}
+.scene-track {
+  display: flex;
+  gap: calc(var(--u) * 5);
+  height: calc(var(--u) * 32);
+}
+.scene-track + .scene-track {
+  margin-top: calc(var(--u) * 7);
+}
+.scene-clip {
+  border-radius: calc(var(--u) * 7);
+}
+.scene-cursor {
+  position: absolute;
+  left: calc(var(--u) * 432);
+  top: calc(var(--u) * 168);
+  width: calc(var(--u) * 30);
+}
+.scene-tag {
+  position: absolute;
+  left: calc(var(--u) * 24);
+  top: calc(var(--u) * 27);
+  padding: calc(var(--u) * 5) calc(var(--u) * 13);
+  border-radius: calc(var(--u) * 9);
+  font-size: calc(var(--u) * 17);
 }
 
-/* Hero */
-.hero-title {
-  font-size: min(7.7vw, 7rem, 14.5svh);
-  line-height: 1;
+.caret {
+  animation: caret 1s steps(1) infinite;
 }
-/* Josefin Sans caps sit high in the line box, so the mask adds room below. */
-.title-mask {
-  overflow: hidden;
-  padding-top: 0.12em;
+.code-char {
+  opacity: 0;
+  animation: appear 1ms linear forwards;
 }
-.sweep-slit {
-  -webkit-mask-image: linear-gradient(100deg, transparent 32%, #000 50%, transparent 68%);
-  mask-image: linear-gradient(100deg, transparent 32%, #000 50%, transparent 68%);
+.playhead {
+  animation: playhead 6s linear infinite;
 }
-.sweep-copy {
-  color: #ffffff;
-  text-shadow:
-    0 0 0.08em #9eeaff,
-    0 0 0.3em #3d6dff;
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
 }
-/* The blur sits on the parent so it softens the clipped edges of the shape. */
-.cone {
-  filter: blur(26px);
+@keyframes appear {
+  to {
+    opacity: 1;
+  }
 }
-.cone-shape {
-  clip-path: polygon(23% 100%, 77% 100%, 97% 0, 3% 0);
-  background:
-    radial-gradient(ellipse 42% 85% at 50% 100%, rgba(61, 109, 255, 0.5), rgba(30, 75, 210, 0.2) 55%, transparent 100%),
-    linear-gradient(to top, rgba(30, 75, 210, 0.55), rgba(30, 75, 210, 0.16) 60%, transparent 95%);
+@keyframes playhead {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+  .code-char {
+    animation: none;
+    opacity: 1;
+  }
+  .playhead {
+    animation: none;
+    transform: translateX(38%);
+  }
 }
