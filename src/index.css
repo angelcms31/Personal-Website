@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-night;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-night font-body text-white antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    @apply rounded-sm outline outline-2 outline-offset-4 outline-ice;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-full border font-medium transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none;
+  }
+  .btn:focus-visible {
+    border-radius: 9999px;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Hero */
+.hero-title {
+  font-size: min(7.7vw, 7rem, 14.5svh);
+  line-height: 1;
+}
+/* Josefin Sans caps sit high in the line box, so the mask adds room below. */
+.title-mask {
+  overflow: hidden;
+  padding-top: 0.12em;
+}
+.sweep-slit {
+  -webkit-mask-image: linear-gradient(100deg, transparent 32%, #000 50%, transparent 68%);
+  mask-image: linear-gradient(100deg, transparent 32%, #000 50%, transparent 68%);
+}
+.sweep-copy {
+  color: #ffffff;
+  text-shadow:
+    0 0 0.08em #9eeaff,
+    0 0 0.3em #3d6dff;
+}
+/* The blur sits on the parent so it softens the clipped edges of the shape. */
+.cone {
+  filter: blur(26px);
+}
+.cone-shape {
+  clip-path: polygon(23% 100%, 77% 100%, 97% 0, 3% 0);
+  background:
+    radial-gradient(ellipse 42% 85% at 50% 100%, rgba(61, 109, 255, 0.5), rgba(30, 75, 210, 0.2) 55%, transparent 100%),
+    linear-gradient(to top, rgba(30, 75, 210, 0.55), rgba(30, 75, 210, 0.16) 60%, transparent 95%);
+}
