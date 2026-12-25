@@ -38,8 +38,8 @@ export default function Nav() {
             }`}
           />
           <nav aria-label="Main" className="relative flex h-16 items-center justify-between gap-4 text-white">
-            <a href="#top" className="text-lg font-semibold tracking-[-0.02em]">
-              {nav.name}
+            <a href="#top" aria-label={nav.name} className="rounded-full">
+              <img src="/favicon.svg" alt="" width={52} height={52} className="h-[52px] w-[52px]" />
             </a>
             <ul className="hidden items-center gap-8 min-[860px]:flex">
               {nav.links.map((link) => (
