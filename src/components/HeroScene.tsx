@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { hero, heroCode } from '../content'
-import SmartImage from './SmartImage'
+import Mascot from './Mascot'
 
 const EASE = [0.2, 0.8, 0.2, 1] as const
 const CLICK_AT = 1.75 // seconds after load, when the cursor reaches the frame
@@ -121,7 +121,7 @@ export default function HeroScene() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
           >
-            <SmartImage {...hero.portrait} eager className="h-full w-full bg-sky object-cover object-top" />
+            <Mascot {...hero.mascot} pointer={pointer} />
             <div aria-hidden className="absolute inset-0 border-[3px] border-white" />
             {['-left-1.5 -top-1.5', '-right-1.5 -top-1.5', '-bottom-1.5 -left-1.5', '-bottom-1.5 -right-1.5'].map((corner) => (
               <motion.span
