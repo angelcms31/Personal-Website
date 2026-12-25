@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 
 type Props = {
   src: string
@@ -7,13 +7,16 @@ type Props = {
   label: string
   className?: string
   eager?: boolean
+  /** Shown instead of the labelled box while the file is missing. */
+  fallback?: ReactNode
 }
 
 /** An image that becomes a labelled box when its file is missing. */
-export default function SmartImage({ src, alt, label, className = '', eager }: Props) {
+export default function SmartImage({ src, alt, label, className = '', eager, fallback }: Props) {
   const [state, setState] = useState<'loading' | 'ok' | 'missing'>('loading')
 
   if (state === 'missing') {
+    if (fallback) return fallback
     return (
       <span
         role="img"

@@ -3,8 +3,13 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-padding-top: 6.5rem;
+  /* Room for the fixed nav. Not scroll-padding: that would also shift the
+     scroll-linked animations. */
+  #skills {
+    scroll-margin-top: 6.5rem;
+  }
+  #work {
+    scroll-margin-top: 8rem;
   }
   body {
     @apply bg-white font-sans text-text antialiased;
@@ -66,7 +71,7 @@ html.lenis body {
 .scene-code {
   position: absolute;
   left: 0;
-  top: calc(var(--u) * 236);
+  top: calc(var(--u) * 260);
   padding: calc(var(--u) * 18) calc(var(--u) * 20);
   border-radius: calc(var(--u) * 16);
   font: 500 calc(var(--u) * 16) / 1.6 ui-monospace, 'Cascadia Code', Consolas, monospace;
@@ -141,5 +146,20 @@ html.lenis body {
   .playhead {
     animation: none;
     transform: translateX(38%);
+  }
+}
+
+.scan-line {
+  animation: scan 2.6s ease-in-out infinite alternate;
+}
+@keyframes scan {
+  to {
+    transform: translateY(132px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line {
+    animation: none;
+    transform: translateY(66px);
   }
 }

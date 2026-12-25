@@ -28,7 +28,7 @@ export function Underline({ delay = 0.25 }: { delay?: number }) {
 
 export function Accent({ children }: { children: ReactNode }) {
   return (
-    <em className="relative isolate inline-block whitespace-nowrap font-accent text-[1.08em] font-normal italic leading-none tracking-[-0.02em]">
+    <em className="relative isolate ml-[0.04em] inline-block whitespace-nowrap font-accent text-[1.08em] font-normal italic leading-none tracking-[-0.02em]">
       {children}
       <Underline />
     </em>
