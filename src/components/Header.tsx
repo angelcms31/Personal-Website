@@ -13,7 +13,7 @@ const rise = (delay: number) => ({
 export default function Header() {
   return (
     <header id="top" className="overflow-hidden rounded-b-header bg-blue text-white">
-      <div className="wrap pb-10 pt-28 lg:pt-32">
+      <div className="wrap pb-16 pt-28 lg:pb-20 lg:pt-32">
         <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_1fr] lg:gap-10">
           <div>
             <motion.h1
@@ -44,21 +44,6 @@ export default function Header() {
           </div>
           <HeroScene />
         </div>
-
-        <ul className="mt-14 grid gap-6 border-t border-white/30 pt-8 sm:grid-cols-3 sm:gap-8">
-          {hero.facts.map((fact, i) => (
-            <motion.li
-              key={fact.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.3 + i * 0.09, ease: [0.2, 0.8, 0.2, 1] }}
-            >
-              <p className="text-lg font-semibold tracking-[-0.02em]">{fact.title}</p>
-              <p className="mt-0.5 text-mist">{fact.detail}</p>
-            </motion.li>
-          ))}
-        </ul>
       </div>
     </header>
   )

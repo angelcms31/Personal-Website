@@ -22,11 +22,6 @@ export const hero = {
   secondary: { href: '#contact', label: 'Work with me' },
   mascot: { src: '/assets/me/angel-mascot.svg', alt: 'Cartoon of Angel in a navy cap, sunglasses and a denim jacket, arms crossed' },
   cursor: 'Angel',
-  facts: [
-    { title: 'Chief Operating Officer', detail: 'Otter Software Systems' },
-    { title: 'BS Computer Science', detail: 'Pamantasan ng Lungsod ng Maynila' },
-    { title: "Consistent Dean's Lister", detail: '2022 to present' },
-  ],
 }
 
 /** The code card in the hero: [text, color role] pairs, line by line. */
@@ -138,7 +133,7 @@ export const experience = {
   rows: [
     {
       date: '2026 to now',
-      role: 'COO, Otter Software Systems',
+      role: 'Chief Operating Officer, Otter Software Systems',
       text: 'I run operations for a DTI-registered student startup, lead its website, and organized Otter Camp Season 1.',
     },
     {
