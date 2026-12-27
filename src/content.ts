@@ -16,7 +16,7 @@ export const hero = {
   line1: "Hi, I'm Angel.",
   line2: 'I design, code and',
   /** The first word is the one search engines and screen readers get. */
-  words: ['edit.', 'design.', 'code.'],
+  words: ['edit.', 'lead.', 'launch.'],
   sub: 'Full-stack developer, graphic designer and video editor in Manila.',
   primary: { href: '#work', label: 'See my work' },
   secondary: { href: '#contact', label: 'Work with me' },
